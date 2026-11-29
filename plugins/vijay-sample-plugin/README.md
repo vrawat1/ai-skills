@@ -12,7 +12,17 @@ This plugin packages the `transaction-review` skill for Codex. It reviews suppli
 
 `get_repo_status` is a Python MCP tool that returns the repository branch, upstream, ahead/behind counts, and changed files. It is read-only and requires an explicit `repository_path`.
 
-Install server dependencies from this plugin directory before enabling the tool:
+`get_file_info` returns a local path's resolved name, file/directory flags, and size.
+
+On macOS and Linux, MCP startup runs `server/launch.py`, which creates the installed
+plugin's Python environment and installs its Python or Node dependencies when
+needed. This also runs after updates, whose fresh cache directories do not include
+`.venv` or `node_modules`. Setup output goes to stderr to preserve the MCP stdio
+protocol, and concurrent servers share a setup lock. Python 3.10+, Node.js and npm
+must be installed and available on PATH. First startup requires network access
+and allows up to 180 seconds for dependency setup.
+
+For development, install dependencies and run the tests from this directory:
 
 ```sh
 npm install

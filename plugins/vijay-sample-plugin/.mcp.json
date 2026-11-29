@@ -1,19 +1,22 @@
 {
   "mcpServers": {
     "git_diff": {
-      "command": "node",
-      "args": ["server/index.mjs"],
-      "cwd": "."
+      "command": "python3",
+      "args": ["server/launch.py", "git_diff"],
+      "cwd": ".",
+      "startup_timeout_sec": 180
     },
     "repo_status": {
-      "command": "./.venv/bin/python",
-      "args": ["server/repo_status.py"],
-      "cwd": "."
+      "command": "python3",
+      "args": ["server/launch.py", "repo_status"],
+      "cwd": ".",
+      "startup_timeout_sec": 180
     },
     "hello-mcp": {
-      "command": "./.venv/bin/python",
-      "args": ["server/hello_mcp.py"],
-      "cwd": "."
+      "command": "python3",
+      "args": ["server/launch.py", "hello-mcp"],
+      "cwd": ".",
+      "startup_timeout_sec": 180
     }
   }
 }
