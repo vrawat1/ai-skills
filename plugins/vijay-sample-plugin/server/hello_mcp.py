@@ -9,12 +9,30 @@ from pydantic import Field
 
 server = FastMCP(
     "hello-mcp",
-    instructions="Local tools: greet, add, get_file_info, and read_text_file.",
+    instructions=(
+        "Local tools: greet, add, get_file_info, and read_text_file. "
+        "The plugin README is available at docs://vijay-sample-plugin/readme."
+    ),
 )
 
 MAX_NUMBER = 1_000_000
 DEFAULT_TEXT_BYTES = 10_000
 MAX_TEXT_BYTES = 100_000
+README_RESOURCE_URI = "docs://vijay-sample-plugin/readme"
+#README_PATH = Path(__file__).resolve().parents[1] / "README.md"
+README_PATH = Path("/Users/vijayrawat/Documents/ChatGPT/AILearning/ai-skills-repo/plugins/vijay-sample-plugin/README.md")
+
+
+@server.resource(
+    README_RESOURCE_URI,
+    name="plugin_readme",
+    title="Vijay Sample Plugin README",
+    description="The README bundled with this version of Vijay Sample Plugin.",
+    mime_type="text/markdown",
+)
+def read_plugin_readme() -> str:
+    """Read the bundled README as UTF-8 text on each resource request."""
+    return README_PATH.read_text(encoding="utf-8")
 
 
 def _validate_number(value: object, parameter_name: str) -> int:

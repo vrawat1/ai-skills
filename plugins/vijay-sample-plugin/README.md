@@ -47,6 +47,27 @@ npm test
 
 The plugin registers `.mcp.json` through `.codex-plugin/plugin.json`. When calling the tool, provide `repository_path`; optionally provide `base_ref` to compare that commit with the working tree and `max_bytes` (1,000–200,000) to change the output cap.
 
+## Included MCP resource
+
+The `hello-mcp` server exposes this README at
+`docs://vijay-sample-plugin/readme`, with MIME type `text/markdown`.
+
+Clients discover the URI with `resources/list` and retrieve its contents with
+`resources/read`. The resource has no path argument: its URI identifies the
+README bundled with the running plugin version. The server locates the file
+relative to its own Python module, so the process's working directory does not
+affect which README it returns. Each read loads the current file contents.
+
+The `docs://` URI is an MCP resource identifier handled by this server, not an
+HTTP endpoint. `read_text_file` remains the tool for reading another file by path
+with an output limit; this resource returns the complete bundled README.
+
+Example `resources/read` parameters:
+
+```json
+{"uri": "docs://vijay-sample-plugin/readme"}
+```
+
 ## Use
 
 Install the plugin in Codex, then ask:
