@@ -14,6 +14,20 @@ This plugin packages the `transaction-review` skill for Codex. It reviews suppli
 
 `get_file_info` returns a local path's resolved name, file/directory flags, and size.
 
+`read_text_file` reads a local UTF-8 file without modifying it. Supply `file_path`
+and optionally `max_bytes` (default 10,000, allowed range 1–100,000). It returns
+`file_path`, `content`, `bytes_returned`, and `truncated`. A cutoff inside a UTF-8
+character omits that partial character, so `bytes_returned` can be smaller than
+the limit. Missing files, directories, non-regular files, permission errors,
+NUL bytes, and invalid UTF-8 produce tool errors. Binary checks inspect only the
+bounded prefix; truncated results do not validate the rest of a file.
+
+Example MCP arguments:
+
+```json
+{"file_path": "/absolute/path/notes.txt", "max_bytes": 2000}
+```
+
 On macOS and Linux, MCP startup runs `server/launch.py`, which creates the installed
 plugin's Python environment and installs its Python or Node dependencies when
 needed. This also runs after updates, whose fresh cache directories do not include
